@@ -231,6 +231,7 @@ def test_helpers():
         "Brand": "ASUS",
         "HDMI": "1 x HDMI 2.1b",
     }
+    assert highlights(None) == {}  # current listing cells carry no ViewDescription
     assert clean_url("//www.newegg.com/p/X?Item=Y&amp;cm_sp=SP-_-1#a") == (
         "https://www.newegg.com/p/X?Item=Y"
     )

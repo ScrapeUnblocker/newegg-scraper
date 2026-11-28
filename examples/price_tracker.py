@@ -13,7 +13,7 @@ from __future__ import annotations
 import argparse
 import csv
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from newegg_scraper import NeweggScraper, SearchQuery
 
@@ -32,7 +32,7 @@ def main() -> None:
     query = SearchQuery(args.keywords, category=args.category, in_stock=True)
     products = newegg.search(query, max_results=args.max, sponsored=False)
 
-    checked_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    checked_at = datetime.now(UTC).isoformat(timespec="seconds")
     new_file = not os.path.exists(args.history)
     with open(args.history, "a", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=COLUMNS, extrasaction="ignore")

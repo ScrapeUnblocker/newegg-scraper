@@ -18,7 +18,8 @@ from __future__ import annotations
 
 import logging
 import time
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 from .errors import NotFoundError, ParseError
 from .models import FilterValue, Product, ProductDetail, Review, SearchPage

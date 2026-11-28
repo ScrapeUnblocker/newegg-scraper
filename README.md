@@ -1,7 +1,7 @@
 # Newegg Scraper
 
 [![CI](https://github.com/ScrapeUnblocker/newegg-scraper/actions/workflows/ci.yml/badge.svg)](https://github.com/ScrapeUnblocker/newegg-scraper/actions/workflows/ci.yml)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Powered by ScrapeUnblocker](https://img.shields.io/badge/powered%20by-ScrapeUnblocker-orange.svg)](https://scrapeunblocker.com/?utm_source=github&utm_medium=integration&utm_campaign=example-repos)
 
@@ -19,7 +19,7 @@ newegg-scraper --site ca search "ryzen 7 9800x3d" -f table
 
 ## Features
 
-- **Search and category listings** (`search`): any keywords, any category or brand store, or any listing URL pasted from your browser. Each result has the item number, title, brand, model, **current price**, **was price, savings and savings percent** when an instant discount applies, Newegg's **lowest price in the last 30 days** (when it shows one), shipping cost / free shipping, **in-stock** flag, condition (New, Refurbished, Open Box, Used - Like New, ...), star rating and rating count, **seller** (Newegg or the marketplace seller) and ship-from country, sponsored flag, category, the price range across every seller of the same product, release date, key specs ("Max Resolution", "HDMI", "Chipset Manufacturer", ...), image and product URL.
+- **Search and category listings** (`search`): any keywords, any category or brand store, or any listing URL pasted from your browser. Each result has the item number, title, brand, model, **current price**, **was price, savings and savings percent** when an instant discount applies, Newegg's **lowest price in the last 30 days** (when it shows one), shipping cost / free shipping, **in-stock** flag, condition (New, Refurbished, Open Box, Used - Like New, ...), star rating and rating count, **seller** (Newegg or the marketplace seller) and ship-from country, sponsored flag, category, the price range across every seller of the same product, release date, image and product URL. Key specs (`highlights`) are filled only when Newegg puts them on the listing page, which its current listing pages don't; `product` returns the full specifications.
 - **Filters and sorting**: the six Newegg sort orders (featured, lowest/highest price, best selling, best rating, most reviews), Newegg's price filter, **in stock only**, **sold by Newegg only**, and every other filter a listing offers (brand, category, condition, ratings, promotions, ...) by its Newegg `N` value. `filters` lists those values for any search.
 - **Paging**: up to 96 results per request, as many pages as you ask for. Repeats are dropped (Newegg shows some items twice, once as an ad), and sponsored listings can be left out.
 - **Product pages** (`product`): everything above for one seller's offer, plus UPC, parent item, every **specification** group (Memory, Chipset, Ports, Dimensions, ...), bullet points, variant options (series, edition, capacity, ...), the **1-5 star rating histogram**, seller rating and review count, return policy with refund / replacement days, manufacturer warranty (parts and labor days), support URL, all product images, the first customer reviews (title, rating, date, pros, cons, comments, helpful votes, purchased flag) and shopper Q&A with the best answer.
@@ -47,7 +47,7 @@ Get an API key at [scrapeunblocker.com](https://scrapeunblocker.com/?utm_source=
 export SCRAPEUNBLOCKER_KEY=your_key_here
 ```
 
-Requires Python 3.9+. The only runtime dependency is the official [`scrapeunblocker`](https://docs.scrapeunblocker.com/sdks/python?utm_source=github&utm_medium=integration&utm_campaign=example-repos) SDK.
+Requires Python 3.11+. The only runtime dependency is the official [`scrapeunblocker`](https://docs.scrapeunblocker.com/sdks/python?utm_source=github&utm_medium=integration&utm_campaign=example-repos) SDK.
 
 ## CLI usage
 
@@ -143,7 +143,7 @@ for review in gpu.reviews:
 
 ## Example output
 
-`newegg-scraper search "rtx 5070" --category 100007709 --in-stock --max 1` (one product, key specs trimmed):
+`newegg-scraper search "rtx 5070" --category 100007709 --in-stock --max 1` (one product):
 
 ```json
 [
@@ -174,13 +174,7 @@ for review in gpu.reviews:
     "all_offers_min": 919.99,
     "all_offers_max": 1159.99,
     "release_date": null,
-    "highlights": {
-      "Core Clock": "OC mode: 2587MHz Default mode: 2557MHz (Boost Clock)",
-      "Max Resolution": "7680 x 4320",
-      "DisplayPort": "3 x DisplayPort 2.1b",
-      "HDMI": "1 x HDMI 2.1b",
-      "Slot Width": "2.5 Slots"
-    },
+    "highlights": {},
     "image": "https://c1.neweggimages.com/productimage/nb640/14-126-813-02.png"
   }
 ]
@@ -269,7 +263,7 @@ make format    # ruff format .
 make test      # pytest -q
 ```
 
-The tests run fully offline. They use a fake client and trimmed snapshots of real Newegg pages (reviewer names replaced), so they cost no API credits. CI runs lint and tests on Python 3.9 and 3.12.
+The tests run fully offline. They use a fake client and trimmed snapshots of real Newegg pages (reviewer names replaced), so they cost no API credits. CI runs lint and tests on Python 3.11 and 3.13.
 
 ## Links
 
